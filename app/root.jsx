@@ -6,15 +6,23 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
-
+import { CartProvider } from "../app/context/CartContext";
 import "./app.css";
 
 export const links = () => [
+  {
+    rel: "icon",
+    href: "data:image/x-icon;base64,AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAAAQAAAAIAAAAAEAIAAAAAAAQAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
     rel: "preconnect",
     href: "https://fonts.gstatic.com",
     crossOrigin: "anonymous",
+  },
+  {
+    rel: "stylesheet",
+    href: "https://fonts.googleapis.com/css2?family=Caesar+Dressing&display=swapp",
   },
   {
     rel: "stylesheet",
@@ -41,7 +49,13 @@ export function Layout({ children }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <div>
+      <CartProvider>
+        <Outlet />
+      </CartProvider>
+    </div>
+  );
 }
 
 export function ErrorBoundary({ error }) {
